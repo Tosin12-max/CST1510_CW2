@@ -1,0 +1,13 @@
+# secrets
+.env
+*.env
+.streamlit/secrets.toml
+
+# real user data (hashes stay local)
+DATA/users.txt
+users.txt
+
+# databases and caches
+*.db
+__pycache__/
+.ipynb_checkpoints/
