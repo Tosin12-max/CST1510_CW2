@@ -1,1 +1,7 @@
 DATA/app.db
+*.db
+.streamlit/secrets.toml
+__pycache__/
+.pytest_cache/
+.venv313/
+.dist/
