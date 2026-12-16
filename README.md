@@ -35,4 +35,4 @@ python -m pytest -v
 
 ## GenAI use
 
-<one or two honest sentences about what you used it for>
+I used Claude to review my repository and plan my video. I wrote my code and can explain it.
