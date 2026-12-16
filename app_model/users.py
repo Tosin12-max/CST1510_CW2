@@ -105,7 +105,7 @@ def login_user(conn, username, password):
         user = User.from_row(row)
         if user.check_password(password):
             return True, "Welcome back!"
-    return False, "Wrong username or password."      # same message for both problems     # same message for both problems
+    return False, "Wrong username or password."      # same message for both problems     
 
 
 def migrate_users_file(conn, path):
