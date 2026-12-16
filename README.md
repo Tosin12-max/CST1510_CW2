@@ -1,8 +1,8 @@
-﻿# Restaurant Tips Explorer
+﻿# COVID-19 Country Explorer
 
-A Streamlit app for browsing, searching and editing restaurant bill and tip records. It has a login system, a dashboard with filters, and an AI assistant that answers questions about the data.
+A Streamlit app for browsing, searching and editing COVID-19 statistics by country. It has a login system, a dashboard with filters, and an optional AI assistant that answers questions about the data.
 
-**Data:** <paste the link to your data source or API>
+**Data:** https://disease.sh/v3/covid-19/countries (loaded from the API, about 230 countries)
 
 ## Run it
 
@@ -13,7 +13,9 @@ python load_data.py         # put it in the database
 streamlit run main.py       # start the app
 ```
 
-To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and put your key in it (never upload that file).
+Then open the Home page and **register** a new account, and log in.
+
+The Ask AI page is optional. To use it, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and put your key in it (never upload that file).
 
 ## What is in it
 
@@ -21,6 +23,16 @@ To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/se
 |---|---|
 | `fetch_data.py` | gets the data from the API |
 | `load_data.py` | copies it into the database |
-| `main.py`, `pages/` | the Streamlit app |
-| `app_model/` | the code: database, users, data, login state, AI |
-| `tests/` | automatic tests (`python -m pytest`) |
+| `main.py`, `pages/` | the Streamlit app (login, data, dashboard, manage, AI) |
+| `app_model/` | the code: database, users, records, login state, AI |
+| `tests/` | automatic tests |
+
+## Tests
+
+```
+python -m pytest -v
+```
+
+## GenAI use
+
+<one or two honest sentences about what you used it for>
