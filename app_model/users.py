@@ -64,7 +64,24 @@ def delete_user(conn, username):
     cur.execute("DELETE FROM users WHERE username = ?", (username,))
     conn.commit()
 
+class User:
+    def __init__(self, user_id, username, password_hash, role="user"):
+        self.id = user_id
+        self.username = username
+        self.password_hash = password_hash
+        self.role = role
 
+    @classmethod
+    def from_row(cls, row):
+        return cls(row[0], row[1], row[2], row[3])
+
+    def check_password(self, password):
+        return is_valid_hash(password, self.password_hash)
+
+    def is_admin(self):
+        return self.role == "admin"
+
+  
 # ---- register and log in (Week 9, now using the database) --------------------
 
 def register_user(conn, username, password):
@@ -83,10 +100,12 @@ def register_user(conn, username, password):
 
 def login_user(conn, username, password):
     """Check a username and password. Returns (True or False, a message)."""
-    user = get_user(conn, username.strip())
-    if user is not None and is_valid_hash(password, user[2]):
-        return True, "Welcome back!"
-    return False, "Wrong username or password."      # same message for both problems
+    row = get_user(conn, username.strip())
+    if row is not None:
+        user = User.from_row(row)
+        if user.check_password(password):
+            return True, "Welcome back!"
+    return False, "Wrong username or password."      # same message for both problems     # same message for both problems
 
 
 def migrate_users_file(conn, path):
