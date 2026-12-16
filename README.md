@@ -35,4 +35,4 @@ python -m pytest -v
 
 ## GenAI use
 
-I used Claude to review my repository and plan my video. I wrote my code and can explain it.
+I used Claude to review my repository and plan my video. I wrote my code and can explain it. also help with the user class and its tests i can expplain all my code.
